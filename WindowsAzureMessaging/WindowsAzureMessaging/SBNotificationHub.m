@@ -10,7 +10,12 @@
 #import "SBTemplateRegistration.h"
 #import "SBTokenProvider.h"
 #import "SBURLConnection.h"
+
+#if TARGET_OS_IOS || TARGET_OS_TV
 #import <UIKit/UIKit.h>
+#else
+#import <Foundation/Foundation.h>
+#endif
 
 typedef void (^SBCompletion)(NSError *);
 
@@ -931,8 +936,14 @@ static NSString *const _UserAgentTemplate = @"NOTIFICATIONHUBS/%@(api-origin=Ios
         [theRequest setHTTPBody:[requestBody dataUsingEncoding:NSUTF8StringEncoding]];
     }
 
-    NSString *userAgent = [NSString
-        stringWithFormat:_UserAgentTemplate, _APIVersion, [[UIDevice currentDevice] systemName], [[UIDevice currentDevice] systemVersion]];
+#if TARGET_OS_IOS || TARGET_OS_TV
+    NSString *osName = [[UIDevice currentDevice] systemName];
+    NSString *osVersion = [[UIDevice currentDevice] systemVersion];
+#else
+    NSString *osName = @"macOS";
+    NSString *osVersion = [[NSProcessInfo processInfo] operatingSystemVersionString];
+#endif
+    NSString *userAgent = [NSString stringWithFormat:_UserAgentTemplate, _APIVersion, osName, osVersion];
     [theRequest addValue:userAgent forHTTPHeaderField:@"User-Agent"];
 
     return theRequest;
