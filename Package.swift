@@ -1,4 +1,4 @@
-// swift-tools-version:5.0
+// swift-tools-version:6.0
 
 // Copyright (c) Microsoft Corporation. All rights reserved.
 
@@ -7,9 +7,9 @@ import PackageDescription
 let package = Package(
     name: "WindowsAzureMessaging",
     platforms: [
-        .iOS(.v9),
-        .macOS(.v10_10),
-        .tvOS(.v11)
+        .iOS(.v15),
+        .macOS(.v12),
+        .tvOS(.v15)
     ],
     products: [
         .library(
@@ -24,9 +24,19 @@ let package = Package(
             path: "WindowsAzureMessaging/WindowsAzureMessaging",
             exclude: ["Support"],
             cSettings: [
-                .define("NH_C_VERSION", to:"\"3.1.5\""),
+                .define("NH_C_VERSION", to:"\"3.1.6\""),
                 .define("NH_C_BUILD", to:"\"1\""),
-                .headerSearchPath("**"),
+                .headerSearchPath("."),
+                .headerSearchPath("Helpers"),
+                .headerSearchPath("HttpClient"),
+                .headerSearchPath("HttpClient/Util"),
+                .headerSearchPath("Internal"),
+                .headerSearchPath("Internal/DelegateForwarder"),
+                .headerSearchPath("Model"),
+                .headerSearchPath("Model/Internal"),
+                .headerSearchPath("Util"),
+                .headerSearchPath("Vendor"),
+                .headerSearchPath("Vendor/Reachability"),
             ],
             linkerSettings: [
                 .linkedFramework("Foundation"),
