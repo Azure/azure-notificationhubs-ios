@@ -15,7 +15,7 @@ jobs:
       XC_SCHEME: ${{ 'All Frameworks' }}
       XC_DOC_SCHEME: ${{ 'All Documentation' }}
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
       with: 
         submodules: true
 
@@ -46,7 +46,7 @@ jobs:
       run: Scripts/create-archive.sh
     
     - name: Upload artifacts
-      uses: actions/upload-artifact@v2
+      uses: actions/upload-artifact@82c141cc518b40d92cc801eee768e7aafc9c2fa2 # v2.3.1
       with:
         name: WindowsAzureMessaging
         path: WindowsAzureMessaging-SDK-Apple/WindowsAzureMessaging-SDK-Apple*.zip
